@@ -452,18 +452,29 @@
         </figcaption>
       </figure>
     </article>
+    <article id="cancer-crab">
+      <figure>
+        <a href="img/cancer-crab.jpg" target="_blank" rel="noopener">
+          <img src="img/cancer-crab.jpg" alt="Cancer Crab — stipple drawing by Jim York" width="1600" height="1200" loading="lazy" decoding="async" />
+        </a>
+        <figcaption>
+          <p class="title">No. 04 — Cancer Crab</p>
+          <p class="meta">12×9 · Pilot G2 0.7 gel pen · 2024</p>
+        </figcaption>
+      </figure>
+    </article>
 
     <section id="prints" aria-labelledby="prints-heading">
       <div class="prints">
         <div class="prints-images">
           <figure>
-            <a href="img/michael.jpg" target="_blank" rel="noopener">
-              <img src="img/michael.jpg" alt="Archangel Michael — finished stipple drawing by Jim York" width="1600" height="2337" loading="lazy" decoding="async" />
+            <a href="img/cancer-crab.jpg" target="_blank" rel="noopener">
+              <img src="img/cancer-crab.jpg" alt="Cancer Crab — finished stipple drawing by Jim York" width="1600" height="1200" loading="lazy" decoding="async" />
             </a>
           </figure>
           <figure>
-            <a href="closeups/01-michael-closeup.jpg" target="_blank" rel="noopener">
-              <img src="closeups/01-michael-closeup.jpg" alt="Close-up of the stipple dots in Archangel Michael" width="1600" height="2000" loading="lazy" decoding="async" />
+            <a href="closeups/cancer-crab-closeup.jpg" target="_blank" rel="noopener">
+              <img src="closeups/cancer-crab-closeup.jpg" alt="Close-up of the stipple dots in Cancer Crab" width="1080" height="1350" loading="lazy" decoding="async" />
             </a>
           </figure>
         </div>
@@ -630,10 +641,12 @@
           if (src.indexOf("michael") !== -1) return "Archangel Michael (close-up)";
           if (src.indexOf("through-the-frames") !== -1) return "Through the Frames (close-up)";
           if (src.indexOf("capitol") !== -1) return "Capitol (close-up)";
+          if (src.indexOf("cancer-crab") !== -1) return "Cancer Crab (close-up)";
         }
         if (src.indexOf("michael") !== -1) return "No. 01 — Archangel Michael";
         if (src.indexOf("through-the-frames") !== -1) return "No. 02 — Through the Frames";
         if (src.indexOf("capitol") !== -1) return "No. 03 — Capitol";
+        if (src.indexOf("cancer-crab") !== -1) return "No. 04 — Cancer Crab";
         return (img.getAttribute("alt") || "").trim();
       }
 
