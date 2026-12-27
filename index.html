@@ -242,8 +242,64 @@
       font-weight: 300;
       font-size: 1.02rem;
     }
+    .print-buy {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.85rem 1.25rem;
+      margin: 0.2rem 0 0.35rem;
+    }
+    .print-buy-primary {
+      display: inline-block;
+      background: var(--accent);
+      color: #161616;
+      border: 1px solid var(--accent);
+      padding: 0.7rem 1.25rem;
+      font: inherit;
+      font-size: 0.88rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      text-align: center;
+      line-height: 1.35;
+    }
+    .print-buy-primary:hover,
+    .print-buy-primary:focus-visible {
+      background: var(--ink);
+      border-color: var(--ink);
+      outline: none;
+    }
+    .print-buy-secondary {
+      color: var(--ink);
+      text-decoration: none;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 0.05rem;
+      font-size: 0.95rem;
+      font-weight: 400;
+    }
+    .print-buy-secondary:hover,
+    .print-buy-secondary:focus-visible {
+      border-bottom-color: var(--accent);
+      outline: none;
+    }
+    .print-waitlist {
+      margin-top: 1.55rem;
+      padding-top: 1.35rem;
+      border-top: 1px solid var(--line);
+    }
+    .print-waitlist h3 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(1.25rem, 2.6vw, 1.45rem);
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      margin: 0 0 0.55rem;
+    }
+    .print-waitlist > p {
+      margin: 0 0 0.35rem;
+    }
     .print-form {
-      margin-top: 1.35rem;
+      margin-top: 1.05rem;
       display: grid;
       gap: 0.9rem;
     }
@@ -328,7 +384,7 @@
     .form-status.is-error { color: #d7b0a8; }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .nav a, footer a { transition: none; }
+      .nav a, footer a, .print-buy-primary, .print-buy-secondary { transition: none; }
     }
   </style>
   <script src="https://cdn.amplitude.com/script/e5c944c6f1f723ec60c9b5274350c4f8.js"></script>
@@ -396,67 +452,86 @@
         </figcaption>
       </figure>
     </article>
+    <article id="cancer-crab">
+      <figure>
+        <a href="img/cancer-crab.jpg" target="_blank" rel="noopener">
+          <img src="img/cancer-crab.jpg" alt="Cancer Crab — stipple drawing by Jim York" width="1600" height="1200" loading="lazy" decoding="async" />
+        </a>
+        <figcaption>
+          <p class="title">No. 04 — Cancer Crab</p>
+          <p class="meta">12×9 · Pilot G2 0.7 gel pen · 2024</p>
+        </figcaption>
+      </figure>
+    </article>
 
     <section id="prints" aria-labelledby="prints-heading">
       <div class="prints">
         <div class="prints-images">
           <figure>
-            <a href="img/michael.jpg" target="_blank" rel="noopener">
-              <img src="img/michael.jpg" alt="Archangel Michael — finished stipple drawing by Jim York" width="1600" height="2337" loading="lazy" decoding="async" />
+            <a href="img/cancer-crab.jpg" target="_blank" rel="noopener">
+              <img src="img/cancer-crab.jpg" alt="Cancer Crab — finished stipple drawing by Jim York" width="1600" height="1200" loading="lazy" decoding="async" />
             </a>
           </figure>
           <figure>
-            <a href="closeups/01-michael-closeup.jpg" target="_blank" rel="noopener">
-              <img src="closeups/01-michael-closeup.jpg" alt="Close-up of the stipple dots in Archangel Michael" width="1600" height="2000" loading="lazy" decoding="async" />
+            <a href="closeups/cancer-crab-closeup.jpg" target="_blank" rel="noopener">
+              <img src="closeups/cancer-crab-closeup.jpg" alt="Close-up of the stipple dots in Cancer Crab" width="1080" height="1350" loading="lazy" decoding="async" />
             </a>
           </figure>
         </div>
         <div class="prints-copy">
-          <h2 id="prints-heading">Prints, coming soon</h2>
-          <p>Prints are in development, and they are not for sale yet. The first print release is Cancer Crab (12×9). Join this list for first access when it opens. No purchase is required.</p>
-          <!--
-            Google Form (owned by kroymij2026@gmail.com), wired to the public form.
-            Edit: https://docs.google.com/forms/d/1Oniu-MgiyN5YV9EC3K5UepisLFlI8p6VBetgNBzYdl4/edit
-            Viewform: https://docs.google.com/forms/d/e/1FAIpQLSch5K7I4mY262HSwFDtMaCVE2okKP7ZFyDZOPgZvBm1swqrBA/viewform
-            Posts to formResponse. Entry IDs are set in the script below.
-          -->
-          <form class="print-form" id="print-interest" action="#" method="post" novalidate>
-            <div>
-              <label for="print-email">Email <span class="req" aria-hidden="true">*</span></label>
-              <input id="print-email" name="email" type="email" autocomplete="email" required inputmode="email" data-amp-mask />
-            </div>
-            <div>
-              <label for="print-name">Name <span class="req">(optional)</span></label>
-              <input id="print-name" name="name" type="text" autocomplete="name" data-amp-mask />
-            </div>
-            <div>
-              <label for="print-piece">Which piece would you want as a print? <span class="req">(optional)</span></label>
-              <select id="print-piece" name="piece">
-                <option value="">Select one</option>
-                <option value="Cancer Crab (12x9)">Cancer Crab (12×9) — First Print Release</option>
-                <option value="Archangel Michael">Archangel Michael</option>
-                <option value="Through the Frames">Through the Frames</option>
-                <option value="Capitol">Capitol</option>
-                <option value="Not sure yet">Not sure yet</option>
-              </select>
-            </div>
-            <div>
-              <label for="print-size">Desk or wall size? <span class="req">(optional)</span></label>
-              <select id="print-size" name="size">
-                <option value="">Select one</option>
-                <option value="Desk size (small)">Desk size (small)</option>
-                <option value="Wall size (large)">Wall size (large)</option>
-                <option value="Not sure yet">Not sure yet</option>
-              </select>
-            </div>
-            <label class="consent">
-              <input id="print-consent" name="consent" type="checkbox" value="Yes" required />
-              <span>I'd like an email when prints are available. Unsubscribe anytime.</span>
-            </label>
-            <button type="submit">Join the first-release list</button>
-            <p class="form-status" id="print-status" hidden role="status"></p>
-            <p class="form-fallback"><a href="https://docs.google.com/forms/d/e/1FAIpQLSch5K7I4mY262HSwFDtMaCVE2okKP7ZFyDZOPgZvBm1swqrBA/viewform" target="_blank" rel="noopener">Or open the signup form in a new page</a></p>
-          </form>
+          <h2 id="prints-heading">Prints</h2>
+          <p>Cancer Crab (12×9) is now available as a fine art print on 300 gsm cotton rag paper. It is $48, with free shipping in the US and Canada. Order it now, or join the waitlist below for upcoming print releases.</p>
+          <div class="print-buy">
+            <a class="print-buy-primary" href="https://www.pictorem.com/2884934/cancer-crab/" target="_blank" rel="noopener">Order Cancer Crab (12×9) Print</a>
+            <a class="print-buy-secondary" href="https://www.pictorem.com/gallery/Jim.York" target="_blank" rel="noopener">Browse full print gallery</a>
+          </div>
+          <div class="print-waitlist">
+            <h3 id="print-waitlist-heading">Waitlist for upcoming releases</h3>
+            <p>Join the first-print waitlist for upcoming releases and first-print updates. No purchase is required.</p>
+            <!--
+              Google Form (owned by kroymij2026@gmail.com), wired to the public form.
+              Edit: https://docs.google.com/forms/d/1Oniu-MgiyN5YV9EC3K5UepisLFlI8p6VBetgNBzYdl4/edit
+              Viewform: https://docs.google.com/forms/d/e/1FAIpQLSch5K7I4mY262HSwFDtMaCVE2okKP7ZFyDZOPgZvBm1swqrBA/viewform
+              Posts to formResponse. Entry IDs are set in the script below.
+            -->
+            <form class="print-form" id="print-interest" action="#" method="post" novalidate aria-labelledby="print-waitlist-heading">
+              <div>
+                <label for="print-email">Email <span class="req" aria-hidden="true">*</span></label>
+                <input id="print-email" name="email" type="email" autocomplete="email" required inputmode="email" data-amp-mask />
+              </div>
+              <div>
+                <label for="print-name">Name <span class="req">(optional)</span></label>
+                <input id="print-name" name="name" type="text" autocomplete="name" data-amp-mask />
+              </div>
+              <div>
+                <label for="print-piece">Which piece would you want as a print? <span class="req">(optional)</span></label>
+                <select id="print-piece" name="piece">
+                  <option value="">Select one</option>
+                  <option value="Cancer Crab (12x9)">Cancer Crab (12×9) — First Print Release</option>
+                  <option value="Archangel Michael">Archangel Michael</option>
+                  <option value="Through the Frames">Through the Frames</option>
+                  <option value="Capitol">Capitol</option>
+                  <option value="Not sure yet">Not sure yet</option>
+                </select>
+              </div>
+              <div>
+                <label for="print-size">Desk or wall size? <span class="req">(optional)</span></label>
+                <select id="print-size" name="size">
+                  <option value="">Select one</option>
+                  <option value="Desk size (small)">Desk size (small)</option>
+                  <option value="Wall size (large)">Wall size (large)</option>
+                  <option value="Not sure yet">Not sure yet</option>
+                </select>
+              </div>
+              <label class="consent">
+                <input id="print-consent" name="consent" type="checkbox" value="Yes" required />
+                <span>I'd like an email about upcoming print releases. Unsubscribe anytime.</span>
+              </label>
+              <button type="submit">Join the waitlist</button>
+              <p class="form-status" id="print-status" hidden role="status"></p>
+              <p class="form-fallback"><a href="https://docs.google.com/forms/d/e/1FAIpQLSch5K7I4mY262HSwFDtMaCVE2okKP7ZFyDZOPgZvBm1swqrBA/viewform" target="_blank" rel="noopener">Or open the signup form in a new page</a></p>
+            </form>
+          </div>
         </div>
       </div>
     </section>
@@ -531,7 +606,7 @@
           body: body.toString()
         }).then(function () {
           form.hidden = true;
-          show("You're on the first-print list. I'll email you when prints are available.");
+          show("You're on the waitlist. I'll email you about upcoming print releases.");
           if (window.amplitude && typeof window.amplitude.track === "function") {
             var props = {};
             if (piece) props.piece = piece;
@@ -566,10 +641,12 @@
           if (src.indexOf("michael") !== -1) return "Archangel Michael (close-up)";
           if (src.indexOf("through-the-frames") !== -1) return "Through the Frames (close-up)";
           if (src.indexOf("capitol") !== -1) return "Capitol (close-up)";
+          if (src.indexOf("cancer-crab") !== -1) return "Cancer Crab (close-up)";
         }
         if (src.indexOf("michael") !== -1) return "No. 01 — Archangel Michael";
         if (src.indexOf("through-the-frames") !== -1) return "No. 02 — Through the Frames";
         if (src.indexOf("capitol") !== -1) return "No. 03 — Capitol";
+        if (src.indexOf("cancer-crab") !== -1) return "No. 04 — Cancer Crab";
         return (img.getAttribute("alt") || "").trim();
       }
 
